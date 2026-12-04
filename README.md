@@ -8,13 +8,23 @@ O objetivo é dar à equipe de gestão uma visão rápida de **quanto se gasta, 
 
 ## 🖼️ Telas do painel
 
-> _Adicione aqui os prints das páginas (veja a seção "Como adicionar imagens" no fim deste arquivo)._
+### Índice
+![Índice](imagens/%C3%ADndice.jpeg)
 
-<!--
-![Visão Geral](imagens/visao-geral.png)
-![Visão Financeira](imagens/visao-financeira.png)
-![Vigência dos Contratos](imagens/vigencia.png)
--->
+### Visão Geral
+![Visão Geral](imagens/VisaoGeral.jpeg)
+
+### Visão Financeira Geral
+![Visão Financeira Geral](imagens/VisaoFinanceira.jpeg)
+
+### Rankings – Financeiro
+![Rankings – Financeiro](imagens/Rankings.jpeg)
+
+### Quantidade – Financeiro
+![Quantidade – Financeiro](imagens/Quantidades.jpeg)
+
+### Vigência dos Contratos
+![Vigência dos Contratos](imagens/Contratos.jpeg)
 
 ---
 
@@ -23,11 +33,11 @@ O objetivo é dar à equipe de gestão uma visão rápida de **quanto se gasta, 
 | Página | O que mostra |
 |---|---|
 | **Índice** | Navegação entre as páginas do painel |
-| **Visão Geral** | Total de contratos, valor total contratado, valor médio por contrato e próximo contrato a vencer |
+| **Visão Geral** | Total de contratos, valor total e médio, tempo médio de vigência, valor por ano de início e contratos por categoria e duração |
 | **Visão Financeira Geral** | Valor global dos contratos por categoria, modalidade, fornecedor e ano de início |
 | **Rankings – Financeiro** | Top 5 contratos mais caros, fornecedores, categorias e modalidades por valor |
-| **Quantidade – Financeiro** | Quantidade de contratos e sua distribuição por faixa de vigência |
-| **Vigência dos Contratos** | Situação de cada contrato (vencido, vence em até 90 dias, vigente) e tempo médio de vigência |
+| **Quantidade – Financeiro** | Quantidade de contratos por tempo de vigência, fornecedor, ano e categoria |
+| **Vigência dos Contratos** | Situação de cada contrato (vencido, vence em até 90 dias, vigente), valor por faixa de vigência e próximo contrato a vencer |
 
 ---
 
@@ -90,18 +100,7 @@ Este repositório contém **apenas a estrutura do painel** (layout, medidas e tr
 
 ## 👤 Autor
 
-**[Seu nome]** — Analista de Dados
+**Gabriel Jackson** — Analista de Dados
 [GitHub: @Gafelck](https://github.com/Gafelck)
 
 ---
-
-<details>
-<summary>📷 Como adicionar imagens</summary>
-
-1. Tire prints de cada página do painel.
-2. Crie uma pasta `imagens` no projeto e salve os prints lá (ex.: `visao-geral.png`).
-3. Neste README, apague as linhas `<!--` e `-->` da seção "Telas do painel".
-4. Faça commit e sincronize no VS Code.
-
-⚠️ Antes de tirar os prints, confira que nenhuma tela mostra informação que você não queira publicar.
-</details>
