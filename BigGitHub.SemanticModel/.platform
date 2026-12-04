@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BigGitHub"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f4b0c7da-4a5e-4a64-86cd-ba23884b929c"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BigGitHub"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f8935ea0-046d-437a-ae84-5e96e7d6783c"
+  }
+}

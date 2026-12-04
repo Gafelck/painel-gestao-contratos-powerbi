@@ -1,0 +1,22 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["CONTRATOS E GARANTIAS"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'CONTRATOS E GARANTIAS'
+ref table DateTableTemplate_0d00ecc0-5a9b-4aa4-aa84-119bf192cbed
+ref table LocalDateTable_bd7d2846-313b-4039-9310-54d87bdaab33
+ref table LocalDateTable_6284d626-c3aa-4fe5-8918-8e0107151743
+
+ref cultureInfo pt-BR
+

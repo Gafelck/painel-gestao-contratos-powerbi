@@ -1,0 +1,10 @@
+relationship 1ebc4d77-0988-4d10-9d6e-0da9bf2dda0f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'CONTRATOS E GARANTIAS'.'DATA VIG. INICIAL'
+	toColumn: LocalDateTable_bd7d2846-313b-4039-9310-54d87bdaab33.Date
+
+relationship 59fd2ca5-c2cb-4b9c-838d-71b755b9df4b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'CONTRATOS E GARANTIAS'.'DATA VIG FINAL - LIMPA'
+	toColumn: LocalDateTable_6284d626-c3aa-4fe5-8918-8e0107151743.Date
+

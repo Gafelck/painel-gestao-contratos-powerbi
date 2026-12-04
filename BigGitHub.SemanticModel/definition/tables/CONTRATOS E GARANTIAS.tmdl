@@ -1,0 +1,462 @@
+table 'CONTRATOS E GARANTIAS'
+	lineageTag: ce705a4f-d3ca-4291-b911-f55ab075eca3
+
+	measure RATING =
+			
+			VAR __MAX_NUMBER_OF_STARS = 5
+			VAR __MIN_RATED_VALUE = 50000
+			VAR __MAX_RATED_VALUE = 22000000
+			VAR __BASE_VALUE = SUM('CONTRATOS E GARANTIAS'[VALOR GLOBAL DO CONTRATO ATUAL])
+			VAR __NORMALIZED_BASE_VALUE =
+				MIN(
+					MAX(
+						DIVIDE(
+							__BASE_VALUE - __MIN_RATED_VALUE,
+							__MAX_RATED_VALUE - __MIN_RATED_VALUE
+						),
+						0
+					),
+					1
+				)
+			VAR __STAR_RATING = ROUND(__NORMALIZED_BASE_VALUE * __MAX_NUMBER_OF_STARS, 0)
+			RETURN
+				IF(
+					NOT ISBLANK(__BASE_VALUE),
+					REPT(UNICHAR(9733), __STAR_RATING)
+						& REPT(UNICHAR(9734), __MAX_NUMBER_OF_STARS - __STAR_RATING)
+				)
+		lineageTag: 8f588a06-db58-4b41-809e-39a8599eee5b
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "StarRating"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Quantidade de Contratos' = ```
+			
+			DISTINCTCOUNT('CONTRATOS E GARANTIAS'[Nº DO CONTRATO])
+			
+			```
+		formatString: 0
+		lineageTag: 9e9ce3c9-db93-4fae-b4c9-4f82cbb48ff3
+
+	measure 'Valor do Contrato' = ```
+			
+			SUM('CONTRATOS E GARANTIAS'[VALOR GLOBAL DO CONTRATO ATUAL])
+			
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 9c30b604-5965-4330-87cc-8438487eb939
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Ranking Contratos' = ```
+			
+			RANKX(
+			    ALL('CONTRATOS E GARANTIAS'[Nº DO CONTRATO]),
+			    [Valor do Contrato],
+			    ,
+			    DESC,
+			    DENSE
+			)
+			
+			```
+		formatString: 0
+		lineageTag: ed8253f3-ad2e-4acf-b6f7-283f4a0e3150
+
+	column 'Nº PROCESSO SEI'
+		dataType: string
+		lineageTag: 263ee854-9445-4076-8985-0d20b2f7ad4c
+		summarizeBy: none
+		sourceColumn: Nº PROCESSO SEI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nº DO CONTRATO'
+		dataType: string
+		lineageTag: c786f9f8-ba6c-4510-87d2-21f0dcc0671f
+		summarizeBy: none
+		sourceColumn: Nº DO CONTRATO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TERMO ADITIVO ATUAL'
+		dataType: string
+		lineageTag: e8b925d2-94e6-4dea-bf44-9289ba70e686
+		summarizeBy: none
+		sourceColumn: TERMO ADITIVO ATUAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TERMO DE APOSTILAMENTO ATUAL'
+		dataType: string
+		lineageTag: 3ffc4869-819a-490e-b13a-3c34b4a6f804
+		summarizeBy: none
+		sourceColumn: TERMO DE APOSTILAMENTO ATUAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 3c199297-d0ac-4be6-b070-63a18beac799
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORNECEDOR
+		dataType: string
+		lineageTag: ee47f806-2164-4489-a6c8-60fe01c55ed9
+		summarizeBy: none
+		sourceColumn: FORNECEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DESCRIÇÃO SUSCINTA DO OBJETO'
+		dataType: string
+		lineageTag: cc797aec-aa88-48da-8065-1e9ac9c5aae7
+		summarizeBy: none
+		sourceColumn: DESCRIÇÃO SUSCINTA DO OBJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODALIDADE
+		dataType: string
+		lineageTag: 96a4987b-fe0d-43df-a098-2e064743e187
+		summarizeBy: none
+		sourceColumn: MODALIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DATA VIG. INICIAL'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73655ccd-3409-469e-bedb-9928f632b19c
+		summarizeBy: none
+		sourceColumn: DATA VIG. INICIAL
+
+		variation Variation
+			isDefault
+			relationship: 1ebc4d77-0988-4d10-9d6e-0da9bf2dda0f
+			defaultHierarchy: LocalDateTable_bd7d2846-313b-4039-9310-54d87bdaab33.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'VALOR GLOBAL DO CONTRATO ATUAL'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 74bb3904-4f19-4e18-93bc-dfa3dcef4d8f
+		summarizeBy: sum
+		sourceColumn: VALOR GLOBAL DO CONTRATO ATUAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'VALOR PARCELA ATUAL'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 81b10871-abaa-4a5d-a85f-fb22e8053a36
+		summarizeBy: sum
+		sourceColumn: VALOR PARCELA ATUAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Nº DE PARCELAS'
+		dataType: string
+		lineageTag: ebc86fb1-78a5-44b8-aa77-e201d0cbb5b8
+		summarizeBy: none
+		sourceColumn: Nº DE PARCELAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SALDO DE EMPENHO'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: b5bb10f2-3892-4251-b061-c1f62caae16d
+		summarizeBy: sum
+		sourceColumn: SALDO DE EMPENHO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'COBERTURA ATÉ X PARCELAS'
+		dataType: int64
+		formatString: 0
+		lineageTag: a5fb2459-a333-49c1-aa5b-d65da12d104c
+		summarizeBy: sum
+		sourceColumn: COBERTURA ATÉ X PARCELAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ÚLTIMO MÊS PAGO'
+		dataType: string
+		lineageTag: 2cf00829-0aec-44a5-b3fa-38bd233836ee
+		summarizeBy: none
+		sourceColumn: ÚLTIMO MÊS PAGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MODALIDADE GARANTIA'
+		dataType: string
+		lineageTag: aa0c04f6-f64c-4b37-9c30-08dcf886045a
+		summarizeBy: none
+		sourceColumn: MODALIDADE GARANTIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VALOR ATUAL DA GARANTIA '
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: b90d4b7b-9cde-4a0f-9032-5a420e451793
+		summarizeBy: sum
+		sourceColumn: "VALOR ATUAL DA GARANTIA "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'STATUS DA GARANTIA'
+		dataType: string
+		lineageTag: 2cf7a5ee-4326-492e-92d6-b6508250d292
+		summarizeBy: none
+		sourceColumn: STATUS DA GARANTIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOTAÇÃO
+		dataType: string
+		lineageTag: 3cb6f7d9-4744-45bb-af9c-953ce5329edf
+		summarizeBy: none
+		sourceColumn: LOTAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OBSERVAÇÃO ADICIONAL'
+		dataType: string
+		lineageTag: 9d6dcd33-1031-4039-a108-196360e1cab7
+		summarizeBy: none
+		sourceColumn: OBSERVAÇÃO ADICIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PRÓXIMA REPACTUAÇÃO/REAJUSTE'
+		dataType: string
+		lineageTag: dbe4c4f2-d2eb-4045-8ec6-ddeb8dae58e9
+		summarizeBy: none
+		sourceColumn: PRÓXIMA REPACTUAÇÃO/REAJUSTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PRAZO - INDETERMINADO'
+		dataType: string
+		lineageTag: aeccb9cb-29ee-421b-94a7-9794345709b8
+		summarizeBy: none
+		sourceColumn: PRAZO - INDETERMINADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DATA VIG FINAL - LIMPA'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c4a4c18e-b0e2-4cdb-ae14-73111f49eaa1
+		summarizeBy: none
+		sourceColumn: DATA VIG FINAL - LIMPA
+
+		variation Variation
+			isDefault
+			relationship: 59fd2ca5-c2cb-4b9c-838d-71b755b9df4b
+			defaultHierarchy: LocalDateTable_6284d626-c3aa-4fe5-8918-8e0107151743.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tempo de Vigência'
+		dataType: int64
+		lineageTag: 14f412d2-8717-4514-b378-2261f18e1e1f
+		summarizeBy: sum
+		sourceColumn: Tempo de Vigência
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Faixa de Vigência' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK('CONTRATOS E GARANTIAS'[Tempo de Vigência]), "Sem informação",
+			    'CONTRATOS E GARANTIAS'[Tempo de Vigência] <= 1, "Até 1 ano",
+			    'CONTRATOS E GARANTIAS'[Tempo de Vigência] <= 2, "2 anos",
+			    'CONTRATOS E GARANTIAS'[Tempo de Vigência] <= 3, "3 anos",
+			    'CONTRATOS E GARANTIAS'[Tempo de Vigência] <= 5, "4 a 5 anos",
+			    "Mais de 5 anos"
+			)
+			
+			```
+		lineageTag: 072c6e9c-3c5a-4b55-8bbd-261885def7cd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação da Vigência' = ```
+			
+			VAR DataFim =
+			    'CONTRATOS E GARANTIAS'[DATA VIG FINAL - LIMPA]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(DataFim), "Sem data de término",
+			        DataFim < TODAY(), "Vencido",
+			        DataFim <= TODAY() + 90, "Vence em até 90 dias",
+			        "Vigente por mais de 90 dias"
+			    )
+			
+			```
+		lineageTag: daa4a3a7-b94f-4a1a-9c9b-6ae8b94df0c3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias para Vencimento' = ```
+			
+			VAR DataFim =
+			    'CONTRATOS E GARANTIAS'[DATA VIG FINAL - LIMPA]
+			RETURN
+			    IF(
+			        ISBLANK(DataFim),
+			        BLANK(),
+			        DATEDIFF(TODAY(), DataFim, DAY)
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 1b6a3a61-317a-4471-9b4e-d8c7a643b673
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Próximo Contrato a Vencer' = ```
+			
+			VAR ContratosValidos =
+			    FILTER(
+			        SUMMARIZE(
+			            ALL('CONTRATOS E GARANTIAS'),
+			            'CONTRATOS E GARANTIAS'[Nº DO CONTRATO],
+			            'CONTRATOS E GARANTIAS'[FORNECEDOR],
+			            'CONTRATOS E GARANTIAS'[DATA VIG FINAL - LIMPA]
+			        ),
+			        NOT ISBLANK(
+			            'CONTRATOS E GARANTIAS'[DATA VIG FINAL - LIMPA]
+			        )
+			            && 'CONTRATOS E GARANTIAS'[DATA VIG FINAL - LIMPA]
+			                >= TODAY()
+			    )
+			VAR Proximo =
+			    TOPN(
+			        1,
+			        ContratosValidos,
+			        'CONTRATOS E GARANTIAS'[DATA VIG FINAL - LIMPA], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        Proximo,
+			        "Contrato: "
+			            & 'CONTRATOS E GARANTIAS'[Nº DO CONTRATO]
+			            & UNICHAR(10)
+			            & "Fornecedor: "
+			            & 'CONTRATOS E GARANTIAS'[FORNECEDOR]
+			            & UNICHAR(10)
+			            & "Vencimento: "
+			            & FORMAT(
+			                'CONTRATOS E GARANTIAS'[DATA VIG FINAL - LIMPA],
+			                "dd/MM/yyyy"
+			            )
+			            & UNICHAR(10)
+			            & "Dias restantes: "
+			            & DATEDIFF(
+			                TODAY(),
+			                'CONTRATOS E GARANTIAS'[DATA VIG FINAL - LIMPA],
+			                DAY
+			            ),
+			        UNICHAR(10)
+			    )
+			
+			```
+		lineageTag: 128c1f81-cdf3-482b-bb9d-fdbe99c44454
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Anual Estimado' = ```
+			
+			DIVIDE(
+			    'CONTRATOS E GARANTIAS'[VALOR GLOBAL DO CONTRATO ATUAL],
+			    'CONTRATOS E GARANTIAS'[Tempo de Vigência],
+			    BLANK()
+			)
+			
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: aa0cccda-e6ab-4e06-b5b9-fa81e3677729
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CONTRATOS E GARANTIAS' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Dados\planilha_contratos.xlsx"), null, true),
+				    #"CONTRATOS E GARANTIAS_Sheet" = Fonte{[Item="CONTRATOS E GARANTIAS",Kind="Sheet"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"CONTRATOS E GARANTIAS_Sheet",{{"Column1", type any}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type any}, {"Column8", type text}, {"Column9", type text}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type text}, {"Column20", type text}, {"Column21", type any}, {"Column22", type text}, {"Column23", type text}, {"Column24", type text}, {"Column25", type text}, {"Column26", type text}, {"Column27", type text}, {"Column28", type text}, {"Column29", type text}, {"Column30", type text}}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CHU-UFPA / CONTROLE DE CONTRATOS/COMODATOS - UCN", type any}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Contratos ativos:", type text}, {"73", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type text}, {"Column20", type text}, {"Column21", type any}, {"Column22", type text}, {"Column23", type text}, {"Column24", type text}, {"Column25", type text}, {"Column26", type text}, {"Column27", type text}, {"Column28", type text}, {"Column29", type text}, {"Column30", type text}}),
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"Tipo Alterado1", [PromoteAllScalars=true]),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos1",{{"Column1", type any}, {"DADOS ADMINISTRATIVOS", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"DADOS FINANCEIROS", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type text}, {"GARANTIAS", type text}, {"Column21", type any}, {"Column22", type text}, {"DADOS DA FISCALIZAÇÃO", type text}, {"Column24", type text}, {"Column25", type text}, {"Column26", type text}, {"Column27", type text}, {"STATUS", type text}, {"Column29", type text}, {"Column30", type text}}),
+				    #"Cabeçalhos Promovidos2" = Table.PromoteHeaders(#"Tipo Alterado2", [PromoteAllScalars=true]),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos2",{{"Nº", Int64.Type}, {"Nº PROCESSO SEI", type text}, {"Nº DO CONTRATO", type text}, {"TERMO ADITIVO ATUAL", type text}, {"TERMO DE APOSTILAMENTO ATUAL", type text}, {"CATEGORIA", type text}, {"FORNECEDOR", type text}, {"DESCRIÇÃO SUSCINTA DO OBJETO", type text}, {"MODALIDADE", type text}, {"DATA VIG. INICIAL", type date}, {"DATA VIG. FINAL", type any}, {"TEMPO DE CONTRATO (em anos)", type any}, {"VALOR GLOBAL DO CONTRATO ATUAL", type any}, {"VALOR PARCELA ATUAL", type any}, {"Nº DE PARCELAS", type any}, {"SALDO DE EMPENHO", type any}, {"COBERTURA ATÉ X PARCELAS", type any}, {"ÚLTIMO MÊS PAGO", type any}, {"SALDO DE CONTRATO", type text}, {"MODALIDADE GARANTIA", type text}, {"VALOR ATUAL DA GARANTIA ", type any}, {"STATUS DA GARANTIA", type text}, {"MEMBRO P/ CONTATO", type text}, {"FUNÇÃO", type text}, {"Nº SEI - PORTARIA", type text}, {"LOTAÇÃO", type text}, {"EMAIL INSTITUCIONAL", type text}, {"OBSERVAÇÃO ADICIONAL", type text}, {"PRÓXIMA REPACTUAÇÃO/REAJUSTE", type text}, {"Column30", type text}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado3", "PRAZO - INDETERMINADO", each if [DATA VIG. FINAL] = "INDETERMINADO" then "INDETERMINADO" else if [#"TEMPO DE CONTRATO (em anos)"] = "INDETERMINADO" then "INDETERMINADO" else null),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Coluna Condicional Adicionada", "DATA VIG FINAL - LIMPA", each try Date.From([DATA VIG. FINAL]) otherwise null),
+				
+				
+				    //Adicionar Coluna
+				    #"Adicionar Coluna" = Table.AddColumn(#"Personalização Adicionada", "TEMPO LIMPO", each try Number.FromText(Text.From([#"TEMPO DE CONTRATO (em anos)"]), "pt-BR") otherwise null, type number),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Adicionar Coluna",{"DATA VIG. FINAL", "TEMPO DE CONTRATO (em anos)", "Column30", "Nº"}),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Colunas Removidas",{{"VALOR ATUAL DA GARANTIA ", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado4","N/A","0",Replacer.ReplaceText,{"VALOR ATUAL DA GARANTIA "}),
+				    #"Tipo Alterado5" = Table.TransformColumnTypes(#"Valor Substituído",{{"VALOR ATUAL DA GARANTIA ", Currency.Type}}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Tipo Alterado5","D.E.M.O","DEMO",Replacer.ReplaceText,{"CATEGORIA"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1"," DEMO","DEMO",Replacer.ReplaceText,{"CATEGORIA"}),
+				    #"Tipo Alterado6" = Table.TransformColumnTypes(#"Valor Substituído2",{{"VALOR GLOBAL DO CONTRATO ATUAL", type text}}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Tipo Alterado6","N/A","0",Replacer.ReplaceText,{"VALOR GLOBAL DO CONTRATO ATUAL"}),
+				    #"Tipo Alterado7" = Table.TransformColumnTypes(#"Valor Substituído3",{{"VALOR GLOBAL DO CONTRATO ATUAL", Currency.Type}, {"VALOR PARCELA ATUAL", type text}}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Tipo Alterado7","N/A","0",Replacer.ReplaceText,{"VALOR PARCELA ATUAL"}),
+				    #"Tipo Alterado8" = Table.TransformColumnTypes(#"Valor Substituído4",{{"VALOR PARCELA ATUAL", Currency.Type}, {"Nº DE PARCELAS", type text}}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Tipo Alterado8","N/A","0",Replacer.ReplaceText,{"Nº DE PARCELAS"}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Valor Substituído5",{"SALDO DE CONTRATO"}),
+				    #"Tipo Alterado9" = Table.TransformColumnTypes(#"Colunas Removidas1",{{"COBERTURA ATÉ X PARCELAS", type text}}),
+				    #"Valor Substituído6" = Table.ReplaceValue(#"Tipo Alterado9","-","0",Replacer.ReplaceText,{"COBERTURA ATÉ X PARCELAS"}),
+				    #"Tipo Alterado10" = Table.TransformColumnTypes(#"Valor Substituído6",{{"COBERTURA ATÉ X PARCELAS", Int64.Type}, {"SALDO DE EMPENHO", type text}}),
+				    #"Valor Substituído7" = Table.ReplaceValue(#"Tipo Alterado10","-","0",Replacer.ReplaceText,{"SALDO DE EMPENHO"}),
+				    #"Tipo Alterado11" = Table.TransformColumnTypes(#"Valor Substituído7",{{"SALDO DE EMPENHO", Currency.Type}, {"DATA VIG FINAL - LIMPA", type date}, {"TEMPO LIMPO", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado11",{{"TEMPO LIMPO", "Tempo de Vigência"}}),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"Colunas Renomeadas",{"MEMBRO P/ CONTATO", "FUNÇÃO", "Nº SEI - PORTARIA", "EMAIL INSTITUCIONAL"})
+				in
+				    #"Colunas Removidas2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

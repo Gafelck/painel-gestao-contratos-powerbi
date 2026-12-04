@@ -1,0 +1,48 @@
+# =====================================================
+# .gitignore para projeto Power BI (formato PBIP)
+# =====================================================
+
+# --- Arquivos Power BI que carregam DADOS ---
+# O .pbix guarda o modelo E os dados importados. Nunca versionar.
+*.pbix
+*.pbit
+
+# Cache de dados do PBIP (contém os dados importados)
+**/.pbi/cache.abf
+
+# Configurações locais do usuário (caminhos da sua máquina, etc.)
+**/.pbi/localSettings.json
+
+# --- Fontes de dados locais ---
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.parquet
+*.accdb
+*.mdb
+*.json.bak
+dados/
+data/
+fontes/
+
+# --- Credenciais e configurações sensíveis ---
+.env
+.env.*
+*.key
+*.pem
+credenciais*
+secrets*
+config.local.*
+
+# --- Exportações e prints que podem expor dados ---
+*.pdf
+*.pptx
+exportacoes/
+prints/
+
+# --- Lixo de sistema ---
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
