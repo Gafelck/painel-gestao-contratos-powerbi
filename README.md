@@ -9,22 +9,22 @@ O objetivo é dar à equipe de gestão uma visão rápida de **quanto se gasta, 
 ## 🖼️ Telas do painel
 
 ### Índice
-![Índice](imagens/%C3%ADndice.jpeg)
+![Índice](Imagens/%C3%ADndice.jpeg)
 
 ### Visão Geral
-![Visão Geral](imagens/VisaoGeral.jpeg)
+![Visão Geral](Imagens/VisaoGeral.jpeg)
 
 ### Visão Financeira Geral
-![Visão Financeira Geral](imagens/VisaoFinanceira.jpeg)
+![Visão Financeira Geral](Imagens/VisaoFinanceira.jpeg)
 
 ### Rankings – Financeiro
-![Rankings – Financeiro](imagens/Rankings.jpeg)
+![Rankings – Financeiro](Imagens/Rankings.jpeg)
 
 ### Quantidade – Financeiro
-![Quantidade – Financeiro](imagens/Quantidades.jpeg)
+![Quantidade – Financeiro](Imagens/Quantidades.jpeg)
 
 ### Vigência dos Contratos
-![Vigência dos Contratos](imagens/Contratos.jpeg)
+![Vigência dos Contratos](Imagens/Contratos.jpeg)
 
 ---
 
